@@ -1,0 +1,842 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            1000px 500px at 80% -10%,
+            rgba(139, 92, 246, 0.20),
+            transparent 60%
+        ),
+        #0b0c10;
+
+    color: #eef0f5;
+
+    font-family: 'Inter', sans-serif;
+
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+
+.shell {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 100vh;
+
+    margin: auto;
+    padding: 0 20px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    width: 100%;
+    min-height: 70px;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+
+    background: rgba(11, 12, 16, 0.92);
+
+    backdrop-filter: blur(12px);
+
+    border-bottom: 1px solid #262a35;
+
+    transition:
+        background 0.3s,
+        border-color 0.3s;
+}
+
+.navbar-inner {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 70px;
+
+    margin: auto;
+    padding: 15px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+
+    font-size: 1.5rem;
+    font-weight: 700;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffffff,
+            #8b5cf6,
+            #22d3ee
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    white-space: nowrap;
+}
+
+.nav-links {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 6px;
+
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    text-decoration: none;
+
+    color: #8b8fa3;
+
+    font-size: 0.82rem;
+
+    padding: 8px 10px;
+
+    border-radius: 8px;
+
+    transition:
+        color 0.2s,
+        background 0.2s,
+        transform 0.2s;
+}
+
+.nav-links a:hover {
+    color: #ffffff;
+
+    background: #191c26;
+
+    transform: translateY(-2px);
+}
+
+#themeToggle {
+    padding: 8px 12px;
+
+    font-size: 0.8rem;
+
+    white-space: nowrap;
+}
+
+header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 45px 0 30px;
+}
+
+.title-block h1 {
+    margin: 0 0 6px;
+
+    font-family: 'Space Grotesk', sans-serif;
+
+    font-size: 2.5rem;
+}
+
+.title-block p {
+    margin: 0;
+
+    color: #8b8fa3;
+}
+
+main {
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+}
+
+.tool-section {
+    background: #14161d;
+
+    border: 1px solid #262a35;
+
+    border-radius: 18px;
+
+    padding: 35px;
+
+    scroll-margin-top: 90px;
+
+    transition:
+        background 0.3s,
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+.tool-section h2 {
+    margin-top: 0;
+
+    font-family: 'Space Grotesk', sans-serif;
+
+    font-size: 1.5rem;
+}
+
+button {
+    border: 1px solid #262a35;
+
+    background: #191c26;
+
+    color: #eef0f5;
+
+    padding: 11px 18px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+    transition:
+        transform 0.15s,
+        border-color 0.15s,
+        background 0.15s,
+        color 0.3s,
+        box-shadow 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+
+    border-color: #8b5cf6;
+
+    background: #20232e;
+}
+
+.btn-row {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+.counter-display {
+    text-align: center;
+
+    font-size: 5rem;
+
+    font-weight: 700;
+
+    margin: 25px;
+}
+
+.clock-display {
+    text-align: center;
+
+    font-family: 'JetBrains Mono', monospace;
+
+    font-size: 3.5rem;
+
+    margin: 20px 0 10px;
+}
+
+.date-display {
+    text-align: center;
+
+    color: #8b8fa3;
+
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.color-box {
+    height: 180px;
+
+    border-radius: 15px;
+
+    margin-bottom: 20px;
+
+    display: flex;
+
+    align-items: flex-end;
+
+    justify-content: flex-end;
+
+    padding: 12px;
+}
+
+.color-box span {
+    background: rgba(0, 0, 0, 0.6);
+
+    padding: 6px 10px;
+
+    border-radius: 7px;
+
+    font-family: 'JetBrains Mono', monospace;
+
+    color: #ffffff;
+}
+
+.calc-screen {
+    background: #0b0c10;
+
+    border: 1px solid #262a35;
+
+    padding: 20px;
+
+    text-align: right;
+
+    font-size: 2rem;
+
+    font-family: 'JetBrains Mono', monospace;
+
+    border-radius: 12px;
+
+    margin-bottom: 10px;
+}
+
+.calc-buttons {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 8px;
+}
+
+.calc-buttons button {
+    padding: 17px 5px;
+
+    font-size: 1rem;
+}
+
+.calc-buttons .zero {
+    grid-column: span 2;
+}
+
+.todo-input {
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.todo-input input {
+    flex: 1;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    border: 1px solid #262a35;
+
+    background: #191c26;
+
+    color: white;
+
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s,
+        background 0.3s,
+        color 0.3s;
+}
+
+#todoList {
+    list-style: none;
+
+    padding: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+#todoList li {
+    background: #191c26;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    border: 1px solid transparent;
+
+    transition:
+        background 0.3s,
+        border-color 0.3s,
+        color 0.3s;
+}
+
+#todoList li.done span {
+    text-decoration: line-through;
+
+    opacity: 0.5;
+}
+
+.stopwatch-display {
+    text-align: center;
+
+    font-family: 'JetBrains Mono', monospace;
+
+    font-size: 3.5rem;
+
+    margin: 25px;
+}
+
+.pw-output {
+    background: #0b0c10;
+
+    border: 1px solid #262a35;
+
+    padding: 18px;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    font-family: 'JetBrains Mono', monospace;
+
+    margin-bottom: 20px;
+
+    word-break: break-all;
+}
+
+.password-options {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+    color: #8b8fa3;
+}
+
+.password-options input[type="range"] {
+    width: 250px;
+
+    max-width: 100%;
+}
+
+#bmi input {
+    display: block;
+
+    width: 100%;
+
+    max-width: 500px;
+
+    margin-bottom: 12px;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    border: 1px solid #262a35;
+
+    background: #191c26;
+
+    color: white;
+
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s,
+        background 0.3s,
+        color 0.3s;
+}
+
+.bmi-result {
+    margin-top: 20px;
+
+    padding: 15px;
+
+    background: #191c26;
+
+    border-radius: 10px;
+
+    font-family: 'JetBrains Mono', monospace;
+
+    transition:
+        background 0.3s,
+        color 0.3s,
+        border-color 0.3s;
+}
+
+footer {
+    margin-top: 40px;
+
+    border-top: 1px solid #262a35;
+
+    padding: 35px 0 20px;
+
+    color: #8b8fa3;
+
+    transition:
+        color 0.3s,
+        border-color 0.3s;
+}
+
+.footer-content {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 30px;
+
+    flex-wrap: wrap;
+
+    padding-bottom: 25px;
+}
+
+.footer-logo {
+    font-family: 'Space Grotesk', sans-serif;
+
+    font-size: 1.4rem;
+
+    font-weight: 700;
+
+    color: #eef0f5;
+
+    transition: color 0.3s;
+}
+
+.footer-content p {
+    margin: 0;
+
+    font-size: 0.85rem;
+}
+
+.footer-links {
+    display: flex;
+
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.footer-links a {
+    color: #8b8fa3;
+
+    text-decoration: none;
+
+    font-size: 0.8rem;
+
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #22d3ee;
+}
+
+.footer-bottom {
+    border-top: 1px solid #262a35;
+
+    padding-top: 18px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    font-family: 'JetBrains Mono', monospace;
+
+    font-size: 0.7rem;
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+body.bright-mode {
+    background:
+        radial-gradient(
+            1000px 500px at 80% -10%,
+            rgba(59, 193, 168, 0.18),
+            transparent 60%
+        ),
+        #f2fbfa;
+
+    color: rgb(0, 84, 97);
+}
+
+body.bright-mode .navbar {
+    background: rgba(242, 251, 250, 0.95);
+
+    border-bottom-color: rgba(12, 119, 121, 0.25);
+
+    box-shadow:
+        0 4px 20px rgba(0, 84, 97, 0.10);
+}
+
+body.bright-mode .logo {
+    background:
+        linear-gradient(
+            90deg,
+            rgb(0, 84, 97),
+            rgb(12, 119, 121),
+            rgb(36, 158, 148),
+            rgb(59, 193, 168)
+        );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+}
+
+body.bright-mode .nav-links a {
+    color: rgb(12, 119, 121);
+}
+
+body.bright-mode .nav-links a:hover {
+    color: rgb(0, 84, 97);
+
+    background: rgba(59, 193, 168, 0.15);
+
+    transform: translateY(-2px);
+}
+
+body.bright-mode .title-block p {
+    color: rgb(12, 119, 121);
+}
+
+body.bright-mode .tool-section {
+    background: #ffffff;
+
+    border-color: rgba(12, 119, 121, 0.20);
+
+    box-shadow:
+        0 8px 25px rgba(0, 84, 97, 0.08);
+}
+
+body.bright-mode .tool-section h2 {
+    color: rgb(0, 84, 97);
+}
+
+body.bright-mode button {
+    background: rgb(0, 84, 97);
+
+    color: #ffffff;
+
+    border-color: rgb(0, 84, 97);
+}
+
+body.bright-mode button:hover {
+    background: rgb(12, 119, 121);
+
+    color: #ffffff;
+
+    border-color: rgb(12, 119, 121);
+
+    box-shadow:
+        0 5px 15px rgba(12, 119, 121, 0.25);
+}
+
+body.bright-mode .calc-screen {
+    background: #f0f9f8;
+
+    color: rgb(0, 84, 97);
+
+    border-color: rgba(12, 119, 121, 0.25);
+}
+
+body.bright-mode .pw-output {
+    background: #f0f9f8;
+
+    color: rgb(0, 84, 97);
+
+    border-color: rgba(12, 119, 121, 0.25);
+}
+
+body.bright-mode .todo-input input,
+body.bright-mode #bmi input {
+    background: #f8fcfb;
+
+    color: rgb(0, 84, 97);
+
+    border-color: rgba(12, 119, 121, 0.25);
+}
+
+body.bright-mode .todo-input input::placeholder,
+body.bright-mode #bmi input::placeholder {
+    color: rgb(12, 119, 121);
+}
+
+body.bright-mode .todo-input input:focus,
+body.bright-mode #bmi input:focus {
+    outline: none;
+
+    border-color: rgb(36, 158, 148);
+
+    box-shadow:
+        0 0 0 3px rgba(36, 158, 148, 0.15);
+}
+
+body.bright-mode #todoList li {
+    background: #f0f9f8;
+
+    color: rgb(0, 84, 97);
+
+    border-color: rgba(12, 119, 121, 0.18);
+}
+
+body.bright-mode #todoList li.done span {
+    color: rgb(12, 119, 121);
+}
+
+body.bright-mode .bmi-result {
+    background: rgba(59, 193, 168, 0.12);
+
+    color: rgb(0, 84, 97);
+
+    border: 1px solid rgba(36, 158, 148, 0.25);
+}
+
+body.bright-mode .date-display,
+body.bright-mode .password-options {
+    color: rgb(12, 119, 121);
+}
+
+body.bright-mode .color-box span {
+    background: rgba(0, 84, 97, 0.85);
+
+    color: #ffffff;
+}
+
+body.bright-mode footer {
+    border-top-color: rgba(12, 119, 121, 0.20);
+
+    color: rgb(12, 119, 121);
+}
+
+body.bright-mode .footer-logo {
+    color: rgb(0, 84, 97);
+}
+
+
+body.bright-mode .footer-links a {
+    color: rgb(12, 119, 121);
+}
+
+body.bright-mode .footer-links a:hover {
+    color: rgb(36, 158, 148);
+}
+
+body.bright-mode .footer-bottom {
+    border-top-color: rgba(12, 119, 121, 0.20);
+}
+@media (max-width: 850px) {
+
+    .navbar-inner {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .nav-links {
+        width: 100%;
+
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .shell {
+        padding: 0 12px;
+    }
+
+    .navbar-inner {
+        padding: 12px;
+    }
+
+    header {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+    .title-block h1 {
+        font-size: 2rem;
+    }
+
+    .tool-section {
+        padding: 25px 18px;
+    }
+
+    .nav-links {
+        gap: 4px;
+    }
+
+    .nav-links a {
+        font-size: 0.75rem;
+
+        padding: 7px 8px;
+    }
+
+    #themeToggle {
+        font-size: 0.75rem;
+
+        padding: 7px 9px;
+    }
+
+    .clock-display,
+    .stopwatch-display {
+        font-size: 2.2rem;
+    }
+
+    .counter-display {
+        font-size: 4rem;
+    }
+
+    .todo-input {
+        flex-direction: column;
+    }
+
+    .todo-input button {
+        width: 100%;
+    }
+
+    .calc-screen {
+        font-size: 1.6rem;
+    }
+
+    .footer-content,
+    .footer-bottom {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+}

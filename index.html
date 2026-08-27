@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Toolbox — Mini Apps</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="navbar-inner">
+
+            <div class="logo">
+                Toolbox
+            </div>
+
+            <div class="nav-links">
+
+                <a href="#counter">Counter</a>
+                <a href="#clock">Clock</a>
+                <a href="#color">Color</a>
+                <a href="#calc">Calculator</a>
+                <a href="#todo">To-Do</a>
+                <a href="#stopwatch">Stopwatch</a>
+                <a href="#password">Password</a>
+                <a href="#bmi">BMI</a>
+
+                <button id="themeToggle" onclick="toggleTheme()">
+                    ☀️ Bright
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <div class="shell">
+
+        <header>
+
+            <div class="title-block">
+
+                <h1>Toolbox</h1>
+
+                <p>
+                    A collection of simple and useful mini applications.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <main>
+
+            <section class="tool-section" id="counter">
+
+                <h2>Counter App</h2>
+
+                <div class="counter-display" id="counterVal">
+                    0
+                </div>
+
+                <div class="btn-row">
+
+                    <button onclick="changeCounter(-1)">
+                        − Decrement
+                    </button>
+
+                    <button onclick="resetCounter()">
+                        Reset
+                    </button>
+
+                    <button onclick="changeCounter(1)">
+                        + Increment
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <section class="tool-section" id="clock">
+
+                <h2>Digital Clock</h2>
+
+                <div class="clock-display" id="clockTime">
+                    00:00:00
+                </div>
+
+                <div class="date-display" id="clockDate">
+                    —
+                </div>
+
+            </section>
+
+
+            <section class="tool-section" id="color">
+
+                <h2>Random Background Color</h2>
+
+                <div class="color-box" id="colorBox">
+
+                    <span id="colorLabel">
+                        #FFFFFF
+                    </span>
+
+                </div>
+
+                <button onclick="randomColor()">
+                    Generate New Color
+                </button>
+
+            </section>
+
+
+            <section class="tool-section" id="calc">
+
+                <h2>Simple Calculator</h2>
+
+                <div class="calc-screen" id="calcScreen">
+                    0
+                </div>
+
+                <div class="calc-buttons">
+
+                    <button onclick="calcClear()">C</button>
+
+                    <button onclick="calcBackspace()">⌫</button>
+
+                    <button onclick="calcPercent()">%</button>
+
+                    <button onclick="calcOp('/')">÷</button>
+
+
+                    <button onclick="calcNum('7')">7</button>
+
+                    <button onclick="calcNum('8')">8</button>
+
+                    <button onclick="calcNum('9')">9</button>
+
+                    <button onclick="calcOp('*')">×</button>
+
+
+                    <button onclick="calcNum('4')">4</button>
+
+                    <button onclick="calcNum('5')">5</button>
+
+                    <button onclick="calcNum('6')">6</button>
+
+                    <button onclick="calcOp('-')">−</button>
+
+
+                    <button onclick="calcNum('1')">1</button>
+
+                    <button onclick="calcNum('2')">2</button>
+
+                    <button onclick="calcNum('3')">3</button>
+
+                    <button onclick="calcOp('+')">+</button>
+
+
+                    <button class="zero" onclick="calcNum('0')">
+                        0
+                    </button>
+
+                    <button onclick="calcNum('.')">
+                        .
+                    </button>
+
+                    <button onclick="calcEquals()">
+                        =
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <section class="tool-section" id="todo">
+
+                <h2>To-Do List</h2>
+
+                <div class="todo-input">
+
+                    <input
+                        type="text"
+                        id="todoInput"
+                        placeholder="Add a task..."
+                    >
+
+                    <button onclick="addTodo()">
+                        Add
+                    </button>
+
+                </div>
+
+                <ul id="todoList"></ul>
+
+            </section>
+
+
+            <section class="tool-section" id="stopwatch">
+
+                <h2>Stopwatch</h2>
+
+                <div class="stopwatch-display" id="swDisplay">
+                    00:00.00
+                </div>
+
+                <div class="btn-row">
+
+                    <button onclick="swStart()">
+                        Start
+                    </button>
+
+                    <button onclick="swStop()">
+                        Stop
+                    </button>
+
+                    <button onclick="swReset()">
+                        Reset
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <section class="tool-section" id="password">
+
+                <h2>Password Generator</h2>
+
+                <div class="pw-output" id="pwOutput">
+                    ••••••••••••
+                </div>
+
+                <div class="password-options">
+
+                    <label>
+                        Length:
+                        <input
+                            type="range"
+                            id="pwLength"
+                            min="4"
+                            max="32"
+                            value="12"
+                        >
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="pwUpper"
+                            checked
+                        >
+                        Uppercase
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="pwNumbers"
+                            checked
+                        >
+                        Numbers
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="pwSymbols"
+                            checked
+                        >
+                        Symbols
+                    </label>
+
+                </div>
+
+                <button onclick="generatePassword()">
+                    Generate Password
+                </button>
+
+            </section>
+
+
+            <section class="tool-section" id="bmi">
+
+                <h2>BMI Calculator</h2>
+
+                <input
+                    type="number"
+                    id="bmiHeight"
+                    placeholder="Height in cm"
+                >
+
+                <input
+                    type="number"
+                    id="bmiWeight"
+                    placeholder="Weight in kg"
+                >
+
+                <button onclick="calcBMI()">
+                    Calculate BMI
+                </button>
+
+                <div class="bmi-result" id="bmiResult">
+                    Enter your height and weight.
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <footer>
+
+            <div class="footer-content">
+
+                <div class="footer-logo">
+                    Toolbox
+                </div>
+
+                <p>
+                    Simple mini applications built with
+                    HTML, CSS &amp; JavaScript.
+                </p>
+
+                <div class="footer-links">
+
+                    <a href="#counter">Counter</a>
+                    <a href="#clock">Clock</a>
+                    <a href="#calc">Calculator</a>
+                    <a href="#todo">To-Do</a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 Toolbox. All rights reserved.
+                </p>
+
+                <p>
+                    Built with HTML • CSS • JavaScript
+                </p>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
